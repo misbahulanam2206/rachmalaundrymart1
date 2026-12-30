@@ -194,7 +194,7 @@ function show(d, t){
   const url = new URL(location.href);
   url.search = new URLSearchParams({...d, theme:t});
   link = url.href;
-  $('wa').href = 'https://wa.me/085712987757' + encodeURIComponent(`✨ Kartu Tahun Baru 2027 untuk ${d.to} dari ${d.from}\n\n${d.msg}\n\nBuka kartunya: ${link}`);
+  $('wa').href = 'http://wa.me/085712987757' + encodeURIComponent(`✨ Kartu Tahun Baru 2027 untuk ${d.to} dari ${d.from}\n\n${d.msg}\n\nBuka kartunya: ${link}`);
   $('creator').classList.add('hide'); $('viewer').classList.remove('hide');
   [.25,.5,.75].forEach((x,i) => setTimeout(() => burst(innerWidth*x, innerHeight*.25), i*250));
 }
