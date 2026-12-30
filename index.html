@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selamat Tahun Baru 2027 | Rachma Laundry Mart</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--night:#22030a;--red:#d90f2c;--wine:#6e0718;--gold:#ffc93c;--cream:#fff3df}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--cream);min-height:100vh;overflow-x:hidden;
+ background:radial-gradient(ellipse at 50% 0,#a3081f 0,#570514 38%,var(--night) 75%) fixed var(--night)}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:480px;margin:auto;padding:16px 16px 32px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:.85rem}
+button,.btn{font:800 .82rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;border:1px solid #ffffff40;border-radius:99px;
+ padding:11px 14px;background:#ffffff14;color:var(--cream);text-align:center;text-decoration:none}
+button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{text-align:center;padding:22px 0 18px}
+.logo{width:150px;height:150px;border-radius:50%;margin:auto;border:4px solid var(--gold);background:#fff;overflow:hidden;cursor:pointer;
+ display:grid;place-items:center;color:var(--red);font:2.4rem 'Lilita One',sans-serif;animation:glow 2s ease-in-out infinite}
+.logo img{width:100%;height:100%;object-fit:contain;padding:12px}
+@keyframes glow{50%{box-shadow:0 0 0 12px #ffc93c22,0 0 60px #ff2945}}
+h1{font:400 clamp(2.4rem,11vw,3.4rem)/1.05 'Lilita One',sans-serif;margin-top:18px;text-shadow:0 4px 0 var(--wine),0 0 30px #ff2945}
+h1 b{display:block;font-weight:400;color:var(--gold);font-size:1.7em}
+.hero p{font-size:.85rem;margin-top:8px}
+.brand{display:flex;align-items:center;gap:10px;font-size:.92rem}
+.brand img{width:48px;height:48px;border-radius:50%;background:#fff;border:2px solid var(--gold);object-fit:contain;padding:3px;flex-shrink:0}
+.brand small{display:block;font-weight:400;font-size:.75rem;color:#ffb3bd}
+#time{background:var(--wine);border:1.5px solid var(--gold);border-radius:99px;padding:8px 14px;color:#ffe08a;white-space:nowrap;font-variant-numeric:tabular-nums}
+.panel{background:#3a040fd9;border:1px solid #ffc93c55;border-radius:24px;padding:18px;box-shadow:0 20px 50px #0008}
+.card{background:linear-gradient(145deg,var(--red),var(--wine));border:3px double var(--gold);border-radius:18px;padding:18px;margin:12px 0;overflow-wrap:anywhere}
+.card.gold{background:linear-gradient(145deg,#ffe08a,#f2a81d);color:#4a0410;border-color:var(--red)}
+.card.ruby{background:var(--night);border-color:#ff5066}
+.card p{margin:10px 0 16px;line-height:1.6;white-space:pre-wrap;font-size:.92rem}
+.card small{display:block;text-align:right;font-weight:800}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.three{grid-template-columns:repeat(3,1fr)}
+.three button{font-size:.72rem;padding:9px 4px}
+.on{background:var(--gold);color:#3a040f}
+label{display:block;font-size:.78rem;font-weight:800;margin-top:12px}
+input,textarea{width:100%;margin-top:5px;padding:11px;border-radius:12px;border:1px solid #ffffff38;background:#14000599;color:#fff;font:400 16px 'Plus Jakarta Sans',sans-serif}
+textarea{height:96px;resize:none;margin-bottom:10px}
+.main{width:100%;margin-top:14px;padding:15px;background:var(--gold);color:#3a040f;border:0;box-shadow:0 5px 0 #b77900}
+.hide{display:none}
+footer{text-align:center;font-size:.72rem;margin-top:22px;opacity:.75}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50%;background:var(--cream);color:#3a040f;padding:10px 18px;border-radius:99px;font-size:.8rem;font-weight:800;width:max-content}
+#toast:empty{display:none}
+@media (prefers-reduced-motion:reduce){.logo{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<main>
+  <header>
+    <div class="brand"><img src="img/logo.jpg" alt="Logo RLM"><div>Rachma Laundry Mart<small>Depok • Tahun Baru 2027</small></div></div>
+    <div id="time"></div>
+  </header>
+
+  <section class="hero">
+    <div class="logo" id="logo"><img src="img/logo.jpg" alt="Logo Rachma Laundry Mart" onerror="this.replaceWith('RLM')"></div>
+    <h1>Selamat Tahun Baru <b>2027</b></h1>
+    <p>Ketuk logo atau latar untuk menyalakan kembang api 🎆</p>
+    <button id="sound" aria-pressed="false" style="margin-top:14px">🔇 Suara mati</button>
+  </section>
+
+  <section class="panel">
+    <div id="creator">
+      <div class="row three" id="themes">
+        <button class="on" data-t="">Merah klasik</button><button data-t="gold">Emas mewah</button><button data-t="ruby">Malam ruby</button>
+      </div>
+      <div class="card" id="preview"></div>
+      <label>Untuk siapa<input id="to" maxlength="50" placeholder="Bapak/Ibu Pelanggan"></label>
+      <label>Dari siapa<input id="from" maxlength="50" placeholder="Tim Rachma Laundry Mart"></label>
+      <label><span>Isi ucapan </span><span id="count">0/280</span><textarea id="msg" maxlength="280" placeholder="Tulis ucapanmu di sini"></textarea></label>
+      <div class="row" id="tpls"></div>
+      <button class="main" id="make">🎆 Buat kartu ucapan</button>
+    </div>
+    <div id="viewer" class="hide">
+      <div class="card" id="final"></div>
+      <div class="row"><a class="btn" id="wa" target="_blank" rel="noopener">💬 Kirim WhatsApp</a><button id="copy">🔗 Salin link</button></div>
+      <button class="main" id="again">Buat kartu balasan</button>
+    </div>
+  </section>
+  <footer>© 2026–2027 Rachma Laundry Mart, Depok</footer>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// Hitung mundur (WIB)
+const target = new Date('2027-01-01T00:00:00+07:00');
+function tick(){
+  let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+  if (!s) return $('time').textContent = '🎉 Selamat Tahun Baru 2027!';
+  const v = [s/86400, s/3600%24, s/60%60, s%60].map(Math.floor);
+  const pad = n => String(n).padStart(2,'0');
+  $('time').textContent = `${v[0]} hari ${pad(v[1])}:${pad(v[2])}:${pad(v[3])} menuju 2027`;
+}
+tick(); setInterval(tick, 1000);
+
+// Suara ledakan
+let audio, soundOn = false;
+function boom(){
+  if (!soundOn || !audio) return;
+  const len = audio.sampleRate * .6, buf = audio.createBuffer(1, len, audio.sampleRate), d = buf.getChannelData(0);
+  for (let i=0;i<len;i++) d[i] = (Math.random()*2-1) * Math.exp(-i/(audio.sampleRate*.12));
+  const src = audio.createBufferSource(), f = audio.createBiquadFilter();
+  src.buffer = buf; f.type = 'lowpass'; f.frequency.value = 700;
+  src.connect(f).connect(audio.destination); src.start();
+}
+$('sound').onclick = e => {
+  soundOn = !soundOn;
+  if (soundOn) { audio ||= new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); }
+  e.target.textContent = soundOn ? '🔊 Suara aktif' : '🔇 Suara mati';
+  e.target.setAttribute('aria-pressed', soundOn);
+  if (soundOn) burst(innerWidth/2, innerHeight*.25);
+};
+
+// Kembang api
+const cv = $('fx'), c = cv.getContext('2d'), colors = ['#ff2945','#ff6b7d','#ffc93c','#fff3df'];
+let sparks = [], rockets = [];
+const resize = () => { cv.width = innerWidth; cv.height = innerHeight; };
+addEventListener('resize', resize); resize();
+const pick = () => colors[Math.random()*colors.length|0];
+function burst(x, y){
+  const color = pick(), alt = pick();
+  for (let i=0;i<80;i++){
+    const a = i/80*Math.PI*2, v = i%2 ? 2+Math.random()*4 : 5.5;
+    sparks.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:1, color:i%2?color:alt});
+  }
+  boom();
+}
+const launch = () => rockets.push({x:innerWidth*(.1+Math.random()*.8), y:innerHeight, end:innerHeight*(.1+Math.random()*.35)});
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!calm) setInterval(() => !document.hidden && launch(), 900);
+(function draw(){
+  c.globalCompositeOperation = 'destination-out';
+  c.fillStyle = 'rgba(0,0,0,.2)'; c.fillRect(0,0,cv.width,cv.height);
+  c.globalCompositeOperation = 'lighter';
+  rockets = rockets.filter(r => {
+    r.y -= 9; c.fillStyle = '#ffc93c'; c.fillRect(r.x, r.y, 3, 10);
+    if (r.y > r.end) return true;
+    burst(r.x, r.y); return false;
+  });
+  sparks = sparks.filter(p => {
+    const ox = p.x, oy = p.y;
+    p.vx *= .97; p.vy = p.vy*.97 + .06; p.x += p.vx; p.y += p.vy; p.life -= .014;
+    c.globalAlpha = Math.max(p.life, 0); c.strokeStyle = p.color; c.lineWidth = 2.5;
+    c.beginPath(); c.moveTo(ox, oy); c.lineTo(p.x, p.y); c.stroke();
+    return p.life > 0;
+  });
+  c.globalAlpha = 1;
+  requestAnimationFrame(draw);
+})();
+addEventListener('pointerdown', e => {
+  if (!e.target.closest('button, a, input, textarea, label, .panel')) burst(e.clientX, e.clientY);
+});
+
+// Kartu ucapan
+const tpl = {
+  'Sehat & sukses':'Selamat Tahun Baru 2027! Semoga selalu sehat dan sukses di setiap langkah.',
+  'Rezeki lancar':'Selamat Tahun Baru 2027! Semoga rezeki makin lancar dan usaha makin berkembang.',
+  'Semangat baru':'Tahun baru, semangat baru! Mari melangkah ke 2027 dengan penuh harapan.',
+  'Pelanggan setia':'Terima kasih sudah setia bersama Rachma Laundry Mart. Selamat Tahun Baru 2027, semoga selalu penuh berkah!'
+};
+let theme = '', link = '';
+const values = () => ({
+  to: $('to').value.trim() || 'Bapak/Ibu Pelanggan Setia',
+  from: $('from').value.trim() || 'Tim Rachma Laundry Mart',
+  msg: $('msg').value.trim() || tpl['Pelanggan setia']
+});
+function render(el, d, t){
+  el.className = 'card ' + (['gold','ruby'].includes(t) ? t : '');
+  const make = (tag, text) => Object.assign(document.createElement(tag), {textContent:text});
+  el.replaceChildren(make('strong','Untuk: '+d.to), make('p',d.msg), make('small','Dari: '+d.from));
+}
+function update(){ render($('preview'), values(), theme); $('count').textContent = $('msg').value.length + '/280'; }
+['to','from','msg'].forEach(id => $(id).oninput = update);
+Object.keys(tpl).forEach(name => {
+  const b = Object.assign(document.createElement('button'), {textContent:name, onclick:() => { $('msg').value = tpl[name]; update(); }});
+  $('tpls').append(b);
+});
+$('themes').onclick = e => {
+  if (!e.target.matches('button')) return;
+  theme = e.target.dataset.t;
+  [...$('themes').children].forEach(b => b.classList.toggle('on', b === e.target));
+  update();
+};
+function show(d, t){
+  render($('final'), d, t);
+  const url = new URL(location.href);
+  url.search = new URLSearchParams({...d, theme:t});
+  link = url.href;
+  $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(`✨ Kartu Tahun Baru 2027 untuk ${d.to} dari ${d.from}\n\n${d.msg}\n\nBuka kartunya: ${link}`);
+  $('creator').classList.add('hide'); $('viewer').classList.remove('hide');
+  [.25,.5,.75].forEach((x,i) => setTimeout(() => burst(innerWidth*x, innerHeight*.25), i*250));
+}
+$('make').onclick = () => show(values(), theme);
+function toast(text){ $('toast').textContent = text; setTimeout(() => $('toast').textContent = '', 2200); }
+$('copy').onclick = () => navigator.clipboard.writeText(link).then(() => toast('Link tersalin'), () => toast('Gagal menyalin, salin dari address bar'));
+$('again').onclick = () => {
+  $('viewer').classList.add('hide'); $('creator').classList.remove('hide');
+  history.replaceState({}, '', location.pathname);
+};
+update();
+const q = new URLSearchParams(location.search);
+if (q.has('to') || q.has('msg')) {
+  show({to:q.get('to')||'Pelanggan Setia', from:q.get('from')||'Tim Rachma Laundry Mart', msg:q.get('msg')||tpl['Pelanggan setia']}, q.get('theme')||'');
+  history.replaceState({}, '', link);
+}
+</script>
+</body>
+</html>
